@@ -9,8 +9,12 @@
   "category": "misc",
   "group": "fd_cabinet",
   "key": {
-    "S": "biomesoplenty:redwood_slab",
-    "T": "biomesoplenty:redwood_trapdoor"
+    "S": {
+      "item": "biomesoplenty:redwood_slab"
+    },
+    "T": {
+      "item": "biomesoplenty:redwood_trapdoor"
+    }
   },
   "pattern": [
     "SSS",

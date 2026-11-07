@@ -8,8 +8,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "H": "minecraft:honeycomb",
-    "P": "biomesoplenty:palm_planks"
+    "H": {
+      "item": "minecraft:honeycomb"
+    },
+    "P": {
+      "item": "biomesoplenty:palm_planks"
+    }
   },
   "pattern": [
     "PPP",

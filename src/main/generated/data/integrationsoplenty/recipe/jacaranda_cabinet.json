@@ -9,8 +9,12 @@
   "category": "misc",
   "group": "fd_cabinet",
   "key": {
-    "S": "biomesoplenty:jacaranda_slab",
-    "T": "biomesoplenty:jacaranda_trapdoor"
+    "S": {
+      "item": "biomesoplenty:jacaranda_slab"
+    },
+    "T": {
+      "item": "biomesoplenty:jacaranda_trapdoor"
+    }
   },
   "pattern": [
     "SSS",

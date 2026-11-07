@@ -14,6 +14,8 @@ Integrations O' Plenty aims to add Biomes O' Plenty integrations for various Fab
 - **Cabinets** from [Farmer's Delight](https://www.curseforge.com/minecraft/mc-mods/farmers-delight-refabricated)
 - **Beehives** for mods like [More Beehive Variants](https://www.curseforge.com/minecraft/mc-mods/more-beehive-variants) or [Friends and Foes](https://www.curseforge.com/minecraft/mc-mods/friends-and-foes-forge)
 
+The Farmer's Delight cabinet integration is disabled when running through Sinytra Connector because its block entity registry is not available during Fabric initialization.
+
 ![assortment of cabinets and beehives from integrations o' plenty](https://i.imgur.com/hyDGVBh.png)
 
 ### 📜 Credits

@@ -25,12 +25,11 @@
 	"mixins": [
 		"integrationsoplenty.mixins.json"
 	],
-	"accessWidener": "integrationsoplenty.accesswidener",
 	"depends": {
-		"fabricloader": ">=0.18.1",
-		"minecraft": ">=1.21.9",
+		"fabricloader": ">=0.16.5",
+		"minecraft": "1.21.1",
 		"java": ">=21",
-		"fabric-api": ">=0.138.3",
+		"fabric-api": ">=0.116.0",
 		"biomesoplenty": "*"
 	}
 }

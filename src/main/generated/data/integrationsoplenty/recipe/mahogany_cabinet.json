@@ -9,8 +9,12 @@
   "category": "misc",
   "group": "fd_cabinet",
   "key": {
-    "S": "biomesoplenty:mahogany_slab",
-    "T": "biomesoplenty:mahogany_trapdoor"
+    "S": {
+      "item": "biomesoplenty:mahogany_slab"
+    },
+    "T": {
+      "item": "biomesoplenty:mahogany_trapdoor"
+    }
   },
   "pattern": [
     "SSS",

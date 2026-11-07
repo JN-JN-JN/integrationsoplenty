@@ -9,8 +9,12 @@
   "category": "misc",
   "group": "fd_cabinet",
   "key": {
-    "S": "biomesoplenty:empyreal_slab",
-    "T": "biomesoplenty:empyreal_trapdoor"
+    "S": {
+      "item": "biomesoplenty:empyreal_slab"
+    },
+    "T": {
+      "item": "biomesoplenty:empyreal_trapdoor"
+    }
   },
   "pattern": [
     "SSS",

@@ -6,8 +6,9 @@ import dev.mariany.integrationsoplenty.datagen.ModuleRecipeProvider;
 import dev.mariany.integrationsoplenty.module.Modules;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.block.Block;
-import net.minecraft.data.recipe.RecipeExporter;
-import net.minecraft.data.recipe.RecipeGenerator;
+import net.minecraft.data.server.recipe.RecipeExporter;
+import net.minecraft.data.server.recipe.RecipeProvider;
+import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryWrapper;
 
@@ -22,33 +23,22 @@ public class FarmersDelightRecipeProvider extends ModuleRecipeProvider {
     }
 
     @Override
-    protected RecipeGenerator createRecipeGenerator(
-            RegistryWrapper.WrapperLookup registryLookup,
-            RecipeExporter exporter
-    ) {
-        return new RecipeGenerator(registryLookup, exporter) {
-            @Override
-            public void generate() {
-                this.createCabinetRecipes();
-            }
+    protected void generateRecipes(RecipeExporter exporter) {
+        Cabinets.BLOCK_SET.forEach((block, wood) -> {
+            Block trapdoor = wood.getTrapdoor();
 
-            private void createCabinetRecipes() {
-                Cabinets.BLOCK_SET.forEach(this::createCabinetRecipe);
-            }
-
-            private void createCabinetRecipe(Block block, BOPWood wood) {
-                Block trapdoor = wood.getTrapdoor();
-
-                this.createShaped(RecipeCategory.MISC, block)
+            ShapedRecipeJsonBuilder.create(RecipeCategory.MISC, block)
                     .group("fd_cabinet")
                     .input('S', wood.getSlab())
                     .input('T', trapdoor)
                     .pattern("SSS")
                     .pattern("T T")
                     .pattern("SSS")
-                    .criterion(hasItem(trapdoor), this.conditionsFromItem(trapdoor))
-                    .offerTo(this.exporter);
-            }
-        };
+                    .criterion(
+                            RecipeProvider.hasItem(trapdoor),
+                            RecipeProvider.conditionsFromItem(trapdoor)
+                    )
+                    .offerTo(exporter);
+        });
     }
 }

@@ -127,7 +127,7 @@ public record BOPBlockSet(
             Function<AbstractBlock.Settings, Block> factory,
             AbstractBlock.Settings settings
     ) {
-        Block block = Blocks.register(keyOf(name), factory, settings);
+        Block block = Blocks.register(keyOf(name), factory.apply(settings));
         Items.register(block);
         return block;
     }

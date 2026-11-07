@@ -7,9 +7,8 @@ import dev.mariany.integrationsoplenty.module.Modules;
 import dev.mariany.integrationsoplenty.resource.conditions.IOPResourceConditionTypes;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.minecraft.registry.RegistryOps;
+import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.Identifier;
-import org.jetbrains.annotations.Nullable;
 
 public record ModuleResourceCondition(Module module) implements ResourceCondition {
     public static final MapCodec<ModuleResourceCondition> CODEC = RecordCodecBuilder.mapCodec(
@@ -27,7 +26,7 @@ public record ModuleResourceCondition(Module module) implements ResourceConditio
     }
 
     @Override
-    public boolean test(@Nullable RegistryOps.RegistryInfoGetter registryInfo) {
+    public boolean test(RegistryWrapper.WrapperLookup registryLookup) {
         return this.module.isEnabled();
     }
 }

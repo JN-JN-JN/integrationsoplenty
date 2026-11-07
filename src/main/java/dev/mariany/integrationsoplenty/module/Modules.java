@@ -20,16 +20,15 @@ public class Modules {
     private static final Map<Identifier, Module> MAP = new HashMap<>();
 
     public static final Module BEEHIVES = register("beehives");
-    public static final Module FARMERS_DELIGHT = registerWithDependency(
+    public static final Module FARMERS_DELIGHT = register(
             "farmers_delight",
-            "farmersdelight"
+            () -> {
+                FabricLoader loader = FabricLoader.getInstance();
+                return loader.isModLoaded("farmersdelight") && !loader.isModLoaded("connector");
+            }
     );
 
     private Modules() {
-    }
-
-    private static Module registerWithDependency(String name, String requiredMod) {
-        return register(name, () -> FabricLoader.getInstance().isModLoaded(requiredMod));
     }
 
     private static Module register(String name) {
@@ -71,6 +70,14 @@ public class Modules {
 
     public static void bootstrap() {
         IntegrationsOPlenty.bootstrapLog("Modules");
+
+        FabricLoader loader = FabricLoader.getInstance();
+
+        if (loader.isModLoaded("connector") && loader.isModLoaded("farmersdelight")) {
+            IntegrationsOPlenty.LOGGER.warn(
+                    "Farmer's Delight cabinet integration is disabled while running with Sinytra Connector."
+            );
+        }
 
         CONFIG.loadConfig();
         updateConfig();

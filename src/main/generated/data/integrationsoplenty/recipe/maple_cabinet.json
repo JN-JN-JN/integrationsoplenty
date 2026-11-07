@@ -9,8 +9,12 @@
   "category": "misc",
   "group": "fd_cabinet",
   "key": {
-    "S": "biomesoplenty:maple_slab",
-    "T": "biomesoplenty:maple_trapdoor"
+    "S": {
+      "item": "biomesoplenty:maple_slab"
+    },
+    "T": {
+      "item": "biomesoplenty:maple_trapdoor"
+    }
   },
   "pattern": [
     "SSS",

@@ -9,8 +9,12 @@
   "category": "misc",
   "group": "fd_cabinet",
   "key": {
-    "S": "biomesoplenty:willow_slab",
-    "T": "biomesoplenty:willow_trapdoor"
+    "S": {
+      "item": "biomesoplenty:willow_slab"
+    },
+    "T": {
+      "item": "biomesoplenty:willow_trapdoor"
+    }
   },
   "pattern": [
     "SSS",

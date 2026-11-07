@@ -9,8 +9,12 @@
   "category": "misc",
   "group": "fd_cabinet",
   "key": {
-    "S": "biomesoplenty:umbran_slab",
-    "T": "biomesoplenty:umbran_trapdoor"
+    "S": {
+      "item": "biomesoplenty:umbran_slab"
+    },
+    "T": {
+      "item": "biomesoplenty:umbran_trapdoor"
+    }
   },
   "pattern": [
     "SSS",

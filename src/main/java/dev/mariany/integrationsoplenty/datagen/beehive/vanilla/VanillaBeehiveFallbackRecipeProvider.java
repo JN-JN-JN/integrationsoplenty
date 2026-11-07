@@ -4,8 +4,9 @@ import dev.mariany.integrationsoplenty.datagen.MissingModuleRecipeProvider;
 import dev.mariany.integrationsoplenty.module.Modules;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.block.Blocks;
-import net.minecraft.data.recipe.RecipeExporter;
-import net.minecraft.data.recipe.RecipeGenerator;
+import net.minecraft.data.server.recipe.RecipeExporter;
+import net.minecraft.data.server.recipe.RecipeProvider;
+import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.book.RecipeCategory;
@@ -24,25 +25,20 @@ public class VanillaBeehiveFallbackRecipeProvider extends MissingModuleRecipePro
     }
 
     @Override
-    protected RecipeGenerator createRecipeGenerator(
-            RegistryWrapper.WrapperLookup registryLookup,
-            RecipeExporter exporter
-    ) {
-        return new RecipeGenerator(registryLookup, exporter) {
-            @Override
-            public void generate() {
-                Item honeyComb = Items.HONEYCOMB;
+    protected void generateRecipes(RecipeExporter exporter) {
+        Item honeyComb = Items.HONEYCOMB;
 
-                this.createShaped(RecipeCategory.DECORATIONS, Blocks.BEEHIVE)
-                    .input('P', ItemTags.PLANKS)
-                    .input('H', honeyComb)
-                    .pattern("PPP")
-                    .pattern("HHH")
-                    .pattern("PPP")
-                    .criterion(hasItem(honeyComb), this.conditionsFromItem(honeyComb))
-                    .offerTo(this.exporter, "beehive_fallback");
-            }
-        };
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, Blocks.BEEHIVE)
+                .input('P', ItemTags.PLANKS)
+                .input('H', honeyComb)
+                .pattern("PPP")
+                .pattern("HHH")
+                .pattern("PPP")
+                .criterion(
+                        RecipeProvider.hasItem(honeyComb),
+                        RecipeProvider.conditionsFromItem(honeyComb)
+                )
+                .offerTo(exporter, "beehive_fallback");
     }
 
     @Override

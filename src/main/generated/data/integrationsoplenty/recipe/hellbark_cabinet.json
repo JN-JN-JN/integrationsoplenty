@@ -9,8 +9,12 @@
   "category": "misc",
   "group": "fd_cabinet",
   "key": {
-    "S": "biomesoplenty:hellbark_slab",
-    "T": "biomesoplenty:hellbark_trapdoor"
+    "S": {
+      "item": "biomesoplenty:hellbark_slab"
+    },
+    "T": {
+      "item": "biomesoplenty:hellbark_trapdoor"
+    }
   },
   "pattern": [
     "SSS",

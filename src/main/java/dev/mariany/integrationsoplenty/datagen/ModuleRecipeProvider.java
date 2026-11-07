@@ -4,8 +4,7 @@ import dev.mariany.integrationsoplenty.module.Module;
 import dev.mariany.integrationsoplenty.resource.conditions.conditions.ModuleResourceCondition;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.minecraft.data.recipe.RecipeExporter;
-import net.minecraft.data.recipe.RecipeGenerator;
+import net.minecraft.data.server.recipe.RecipeExporter;
 import net.minecraft.registry.RegistryWrapper;
 
 import java.util.concurrent.CompletableFuture;
@@ -22,20 +21,11 @@ public abstract class ModuleRecipeProvider extends FabricRecipeProvider {
         this.module = module;
     }
 
-    protected abstract RecipeGenerator createRecipeGenerator(
-            RegistryWrapper.WrapperLookup registryLookup,
-            RecipeExporter exporter
-    );
+    protected abstract void generateRecipes(RecipeExporter exporter);
 
     @Override
-    protected final RecipeGenerator getRecipeGenerator(
-            RegistryWrapper.WrapperLookup registryLookup,
-            RecipeExporter exporter
-    ) {
-        return this.createRecipeGenerator(
-                registryLookup,
-                this.withConditions(exporter, new ModuleResourceCondition(this.module))
-        );
+    public final void generate(RecipeExporter exporter) {
+        this.generateRecipes(this.withConditions(exporter, new ModuleResourceCondition(this.module)));
     }
 
     @Override

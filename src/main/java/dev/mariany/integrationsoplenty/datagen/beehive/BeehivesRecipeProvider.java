@@ -5,9 +5,9 @@ import dev.mariany.integrationsoplenty.block.type.Beehives;
 import dev.mariany.integrationsoplenty.datagen.ModuleRecipeProvider;
 import dev.mariany.integrationsoplenty.module.Modules;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.minecraft.block.Block;
-import net.minecraft.data.recipe.RecipeExporter;
-import net.minecraft.data.recipe.RecipeGenerator;
+import net.minecraft.data.server.recipe.RecipeExporter;
+import net.minecraft.data.server.recipe.RecipeProvider;
+import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryWrapper;
@@ -23,30 +23,19 @@ public class BeehivesRecipeProvider extends ModuleRecipeProvider {
     }
 
     @Override
-    protected RecipeGenerator createRecipeGenerator(
-            RegistryWrapper.WrapperLookup registryLookup,
-            RecipeExporter exporter
-    ) {
-        return new RecipeGenerator(registryLookup, exporter) {
-            @Override
-            public void generate() {
-                this.createBeehiveRecipes();
-            }
-
-            private void createBeehiveRecipes() {
-                Beehives.BLOCK_SET.forEach(this::createBeehiveRecipe);
-            }
-
-            private void createBeehiveRecipe(Block block, BOPWood wood) {
-                this.createShaped(RecipeCategory.DECORATIONS, block)
-                    .input('P', wood.getPlank())
-                    .input('H', Items.HONEYCOMB)
-                    .pattern("PPP")
-                    .pattern("HHH")
-                    .pattern("PPP")
-                    .criterion(hasItem(Items.HONEYCOMB), this.conditionsFromItem(Items.HONEYCOMB))
-                    .offerTo(this.exporter);
-            }
-        };
+    protected void generateRecipes(RecipeExporter exporter) {
+        Beehives.BLOCK_SET.forEach((block, wood) ->
+                ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, block)
+                        .input('P', wood.getPlank())
+                        .input('H', Items.HONEYCOMB)
+                        .pattern("PPP")
+                        .pattern("HHH")
+                        .pattern("PPP")
+                        .criterion(
+                                RecipeProvider.hasItem(Items.HONEYCOMB),
+                                RecipeProvider.conditionsFromItem(Items.HONEYCOMB)
+                        )
+                        .offerTo(exporter)
+        );
     }
 }
